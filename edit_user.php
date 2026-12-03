@@ -24,31 +24,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
-
-<div class="container mt-5">
-    <div class="card shadow p-4">
-        <h2 class="mb-4 text-center">Editar usuário</h2>
+<div class="mx-auto" style="max-width: 560px">
+    <div class="page-head"><h1>Editar usuário</h1></div>
+    <div class="panel p-3 p-md-4">
         <form method="POST">
-            <div class="mb-3">
-                <label class="form-label">Nome</label>
-                <input type="text" name="name" class="form-control" value="<?= $user['name'] ?>" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">E-mail</label>
-                <input type="email" name="email" class="form-control" value="<?= $user['email'] ?>" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Telefone celular</label>
-                <input type="text" name="mobile" class="form-control" value="<?= $user['mobile'] ?>" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Nova senha (deixe em branco para manter a senha atual)</label>
-                <input type="password" name="password" class="form-control">
-            </div>
-            <button type="submit" class="btn btn-success w-100">Atualizar</button>
+            <div class="mb-3"><label class="form-label" for="name">Nome</label><input type="text" id="name" name="name" class="form-control" value="<?= e($user['name']) ?>" required></div>
+            <div class="mb-3"><label class="form-label" for="email">E-mail</label><input type="email" id="email" name="email" class="form-control" value="<?= e($user['email']) ?>" required></div>
+            <div class="mb-3"><label class="form-label" for="mobile">Telefone celular</label><input type="text" id="mobile" name="mobile" class="form-control" value="<?= e($user['mobile']) ?>" required></div>
+            <div class="mb-3"><label class="form-label" for="password">Nova senha (deixe em branco para manter a senha atual)</label><input type="password" id="password" name="password" class="form-control" autocomplete="new-password"></div>
+            <button type="submit" class="btn btn-primary w-100">Atualizar</button>
         </form>
     </div>
 </div>
-
 
 <?php include "./include/footer.php"; ?>

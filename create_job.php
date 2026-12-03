@@ -16,16 +16,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
-<div class="container mt-5">
-    <div class="card shadow p-4">
-        <h2 class="mb-4 text-center">Criar formulário de vaga</h2>
+<div class="mx-auto" style="max-width: 760px">
+    <div class="page-head"><h1>Criar formulário de vaga</h1></div>
+    <div class="panel p-3 p-md-4">
         <form method="POST" enctype="multipart/form-data">
-            <div class="mb-3">
-                <label class="form-label">Título do formulário</label>
-                <input type="text" name="form_title" class="form-control" required>
+            <div class="mb-4">
+                <label class="form-label" for="form_title">Título do formulário</label>
+                <input type="text" id="form_title" name="form_title" class="form-control" required>
+                <div class="form-text">A imagem da vaga é escolhida pelo título (ex.: "Desenvolvedor PHP", "Vendedor").</div>
             </div>
 
-            <h4>Perguntas</h4>
+            <h2 class="h5">Perguntas</h2>
             <div id="questions-container">
                 <div class="question-row mb-3">
                     <input type="text" name="questions[]" class="form-control mb-2" placeholder="Digite a pergunta" required>
@@ -37,11 +38,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <option value="file">Envio de arquivo</option>
                     </select>
                     <input type="text" name="options[]" class="form-control mb-2 d-none" placeholder="Opções separadas por vírgulas">
-                    <button type="button" class="btn btn-danger btn-sm remove-question">Remover</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-question">Remover</button>
                 </div>
             </div>
 
-            <button type="button" class="btn btn-secondary" id="add-question">+ Adicionar pergunta</button>
+            <button type="button" class="btn btn-outline-primary" id="add-question">+ Adicionar pergunta</button>
             <button type="submit" class="btn btn-primary w-100 mt-3">Criar formulário</button>
         </form>
     </div>
@@ -60,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <option value="file">Envio de arquivo</option>
         </select>
         <input type="text" name="options[]" class="form-control mb-2 d-none" placeholder="Opções separadas por vírgulas">
-        <button type="button" class="btn btn-danger btn-sm remove-question">Remover</button>`;
+        <button type="button" class="btn btn-outline-danger btn-sm remove-question">Remover</button>`;
         container.appendChild(newQuestion);
     });
 
